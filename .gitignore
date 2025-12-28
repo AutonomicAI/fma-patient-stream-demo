@@ -1,0 +1,35 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Packaging / build artifacts
+build/
+dist/
+*.egg-info/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Runtime outputs (do not commit demo results)
+outputs/
+*.json
+*.csv
+*.png
+
+# Logs
+*.log
+
+# Jupyter (if someone experiments locally)
+.ipynb_checkpoints/

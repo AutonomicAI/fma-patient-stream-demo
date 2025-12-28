@@ -1,0 +1,7 @@
+
+cff-version: 1.2.0
+title: "FMA Patient Stream Demo"
+authors:
+  - family-names: Harby
+    given-names: John
+license: Apache-2.0
