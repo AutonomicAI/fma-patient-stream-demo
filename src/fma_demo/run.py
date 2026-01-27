@@ -15,9 +15,9 @@ except Exception:  # pragma: no cover
 
 from fma_demo.synth_patient_stream import generate_events
 from fma_demo.baseline_traditional import run_baseline
-from fma_demo.baseline_traditional import measure
 from fma_demo.fma_pipeline import run_fma
 from fma_demo.metrics import timed
+from fma_demo.energy import measure
 
 
 def burn_cpu(units: int) -> int:
@@ -96,10 +96,20 @@ def main():
     baseline_energy = None
     fma_energy = None
     if energy_enabled:
-        baseline_energy = measure(lambda ev: run_baseline(ev, args.baseline_train_cost), events, "baseline")
-        fma_energy = measure(lambda ev: run_fma(ev, 1, args.fma_admit_cost), events, "fma")
-        print("baseline_energy:", baseline_energy)
-        print("fma_energy:", fma_energy)
+        baseline_result = measure(lambda ev: run_baseline(ev, args.baseline_train_cost), events, "baseline")
+        fma_result = measure(lambda ev: run_fma(ev, 1, args.fma_admit_cost), events, "fma")
+        
+        if baseline_result:
+            baseline_energy = baseline_result["energy_joules"]
+            print(f"[energy] baseline: {baseline_energy:.2f} joules")
+        
+        if fma_result:
+            fma_energy = fma_result["energy_joules"]
+            print(f"[energy] fma: {fma_energy:.2f} joules")
+            
+        if baseline_energy and fma_energy:
+            energy_reduction = (1 - fma_energy / baseline_energy) * 100
+            print(f"[energy] Energy reduction: {energy_reduction:.1f}%")
 
     print({
         "scenario": args.scenario,
